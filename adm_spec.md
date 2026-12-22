@@ -11,7 +11,7 @@
 
 ソフトウェア | バージョン | 確認方法
 -|-|-
-macOS | （作成者のMacで確認） | -
+macOS | 27.2.1 | `sw_vers`
 Node.js | v26.12.1 | `node -v`
 npm | 11.20.0 | `npm -v`
 git | 2.54.0 | `git -v`
