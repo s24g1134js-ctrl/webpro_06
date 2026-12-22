@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>店舗の新規登録</title>
+</head>
+<body>
+  <h2>おすすめのポーカーハウス：店舗の新規登録</h2>
+  <form action="/poker" method="POST">
+    <table>
+      <tr><td>店名</td><td><input type="text" name="name" id="name" required></td></tr>
+      <tr><td>最寄り駅</td><td><input type="text" name="station" id="station" required></td></tr>
+      <tr><td>営業時間</td><td><input type="text" name="hours" id="hours"></td></tr>
+      <tr><td>100BBの参加費（円）</td><td><input type="number" name="fee" id="fee" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/poker">一覧に戻る</a>
+</body>
+</html>

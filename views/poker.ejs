@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>おすすめのポーカーハウス</title>
+</head>
+<body>
+  <h2>おすすめのポーカーハウスの一覧</h2>
+  <table>
+    <tr><th>ID</th><th>店名</th><th>最寄り駅</th><th>100BBの参加費（円）</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr><td><%= row.id %></td><td><a href="/poker/<%= number %>"><%= row.name %></a></td><td><%= row.station %></td><td><%= row.fee %></td></tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/poker/create">追加</a>
+  <a href="/public/index.html">トップへ戻る</a>
+</body>
+</html>

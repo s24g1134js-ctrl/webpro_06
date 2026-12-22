@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>銘柄名</td><td><%= data.name %></td></tr>
+    <tr><td>メーカー</td><td><%= data.maker %></td></tr>
+    <tr><td>種類</td><td><%= data.type %></td></tr>
+    <tr><td>タール（mg）</td><td><%= data.tar %></td></tr>
+    <tr><td>価格（円）</td><td><%= data.price %></td></tr>
+  </table>
+  <a href="/tobacco/edit/<%= id %>">編集</a>
+  <a href="/tobacco/delete/<%= id %>">削除</a>
+  <a href="/tobacco">一覧に戻る</a>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/tobacco/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>銘柄名</td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>メーカー</td><td><input type="text" name="maker" id="maker" value="<%= data.maker %>" required></td></tr>
+      <tr><td>種類</td><td><input type="radio" name="type" id="type0" value="紙巻き" required<% if( data.type=="紙巻き" ) { %> checked<% } %>><label for="type0">紙巻き</label> <input type="radio" name="type" id="type1" value="加熱式"<% if( data.type=="加熱式" ) { %> checked<% } %>><label for="type1">加熱式</label></td></tr>
+      <tr><td>タール（mg）</td><td><input type="number" name="tar" id="tar" value="<%= data.tar %>" required></td></tr>
+      <tr><td>価格（円）</td><td><input type="number" name="price" id="price" value="<%= data.price %>" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/tobacco">一覧に戻る</a>
+</body>
+</html>

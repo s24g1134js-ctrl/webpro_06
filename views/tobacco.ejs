@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>タバコ</title>
+</head>
+<body>
+  <h2>タバコの一覧</h2>
+  <table>
+    <tr><th>ID</th><th>銘柄名</th><th>メーカー</th><th>価格（円）</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr><td><%= row.id %></td><td><a href="/tobacco/<%= number %>"><%= row.name %></a></td><td><%= row.maker %></td><td><%= row.price %></td></tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/tobacco/create">追加</a>
+  <a href="/public/index.html">トップへ戻る</a>
+</body>
+</html>

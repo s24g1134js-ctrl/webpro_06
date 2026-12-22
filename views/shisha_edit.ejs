@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.brand %>の編集</title>
+</head>
+<body>
+  <h2><%= data.brand %>の編集</h2>
+  <form action="/shisha/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>ブランド名</td><td><input type="text" name="brand" id="brand" value="<%= data.brand %>" required></td></tr>
+      <tr><td>国</td><td><input type="text" name="country" id="country" value="<%= data.country %>" required></td></tr>
+      <tr><td>代表的なフレーバー</td><td><input type="text" name="flavor" id="flavor" value="<%= data.flavor %>" required></td></tr>
+      <tr><td>煙の量</td><td><input type="radio" name="smoke" id="smoke0" value="多い" required<% if( data.smoke=="多い" ) { %> checked<% } %>><label for="smoke0">多い</label> <input type="radio" name="smoke" id="smoke1" value="普通"<% if( data.smoke=="普通" ) { %> checked<% } %>><label for="smoke1">普通</label> <input type="radio" name="smoke" id="smoke2" value="少ない"<% if( data.smoke=="少ない" ) { %> checked<% } %>><label for="smoke2">少ない</label></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/shisha">一覧に戻る</a>
+</body>
+</html>

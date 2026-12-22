@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>店名</td><td><%= data.name %></td></tr>
+    <tr><td>最寄り駅</td><td><%= data.station %></td></tr>
+    <tr><td>営業時間</td><td><%= data.hours %></td></tr>
+    <tr><td>100BBの参加費（円）</td><td><%= data.fee %></td></tr>
+  </table>
+  <a href="/poker/edit/<%= id %>">編集</a>
+  <a href="/poker/delete/<%= id %>">削除</a>
+  <a href="/poker">一覧に戻る</a>
+</body>
+</html>

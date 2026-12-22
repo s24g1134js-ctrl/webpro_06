@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.brand %></title>
+</head>
+<body>
+  <h2><%= data.brand %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>ブランド名</td><td><%= data.brand %></td></tr>
+    <tr><td>国</td><td><%= data.country %></td></tr>
+    <tr><td>代表的なフレーバー</td><td><%= data.flavor %></td></tr>
+    <tr><td>煙の量</td><td><%= data.smoke %></td></tr>
+  </table>
+  <a href="/shisha/edit/<%= id %>">編集</a>
+  <a href="/shisha/delete/<%= id %>">削除</a>
+  <a href="/shisha">一覧に戻る</a>
+</body>
+</html>
