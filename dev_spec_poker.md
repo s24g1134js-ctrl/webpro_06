@@ -9,7 +9,7 @@
 
 ### 概要
 
-本システムは，筆者が好きなものについて，データの一覧表示・詳細表示・新規登録・編集・削除（CRUD）を行えるWebアプリケーションである．以下の3つのシステムで構成される．
+本システムは，シーシャ・ポーカー・タバコを題材として，データの一覧表示・詳細表示・新規登録・編集・削除（CRUD）を行うWebアプリケーションである．以下の3つのシステムで構成される．
 
 システム | 扱うデータ | リソース名
 -|-|-
@@ -27,7 +27,7 @@
 
 ファイル | 役割
 -|-
-report.js | プログラム本体（3システム分の処理をすべて記述）．先頭に "use strict"; を記述する
+report.js | プログラム本体（3システム分の処理をすべて記述）．先頭に "use strict"; を記述する．
 public/index.html | トップページ（3システムへのリンク）
 public/poker_new.html | 新規登録画面（入力フォーム）
 views/poker.ejs | 一覧表示のテンプレート
@@ -86,11 +86,11 @@ stateDiagram-v2
 
 ### :number と id の扱い（3システム共通）
 
-- URLの :number は，配列の何番目のデータかを表す番号（0から始まる）である
-- 各データが持つ id は，画面に表示するための通し番号（1から始まる）である
-- 新しく登録するデータの id は，授業の例と同じく「配列の長さ＋1」とする
-- 編集・更新・削除の対象は，id ではなく :number で指定する．削除を行うと id と配列の位置がずれることがあり，id から位置を計算すると別のデータを書き換えるおそれがあるためである
-- 削除で使う splice( 番号, 1 ) は，配列の指定した位置から1件を取り除く命令である．後ろのデータは1つずつ前に詰まる
+- URLの :number は，配列の何番目のデータかを表す番号（0から始まる）である．
+- 各データが持つ id は，画面に表示するための通し番号（1から始まる）である．
+- 新しく登録するデータの id は，授業の例と同じく「配列の長さ＋1」とする．
+- 編集・更新・削除の対象は，id ではなく :number で指定する．削除を行うと id と配列の位置がずれることがあり，id から位置を計算すると別のデータを書き換えるおそれがあるためである．
+- 削除で使う splice( 番号, 1 ) は，配列の指定した位置から1件を取り除く命令である．後ろのデータは1つずつ前に詰まる．
 
 ### 授業で扱っていない技術
 
@@ -114,7 +114,7 @@ id | 数値 | 表示用の通し番号（プログラムで決定） | なし | 
 name | 文字列 | 店名 | テキスト | ○（詳細へのリンク） | ○
 station | 文字列 | 最寄り駅 | テキスト | ○ | ○
 hours | 文字列 | 営業時間（例：18:00〜翌5:00） | テキスト | | 
-fee | 数値 | リングゲームの参加費（円）．100BB分のチップの料金 | 数値（type="number"） | ○ | ○
+fee | 数値 | リングゲームの参加費（円）．100BB分のチップの料金． | 数値（type="number"） | ○ | ○
 
 営業時間は「翌5:00」のように日をまたぐ書き方や，「不定休」などを書けるよう，テキストとした．また，決まった値を書けない店舗もありうるため，必須にはしていない．
 リングゲームとは，途中で参加・退出ができる形式のポーカーである．BB（ビッグブラインド）は，各ゲームの初めに決まった人が必ず出すチップの額で，チップの量を表す単位として使われる．100BBはその100倍の量のチップを表す．店舗によって1回分のチップの量が異なるため，100BB分の料金にそろえて比較できるようにした．
@@ -144,13 +144,13 @@ id | name | station | hours | fee
 
 リソース | 受け取る値 | 処理 | 返し方
 -|-|-|-
-GET /poker | なし | なし | res.render('poker') に配列全体を渡す
+GET /poker | なし | なし | res.render('poker') に配列全体を渡す．
 GET /poker/create | なし | なし | res.redirect('/public/poker_new.html')
-POST /poker | req.body の name・station・hours・fee | fee を Number() で変換し，id を配列の長さ＋1とし，push で配列に追加 | res.render('poker') に配列全体を渡す
-GET /poker/:number | req.params.number | 配列から1件を取り出す | res.render('poker_detail') にデータと番号を渡す
-GET /poker/edit/:number | req.params.number | 配列から1件を取り出す | res.render('poker_edit') にデータと番号を渡す
-POST /poker/update/:number | req.params.number，req.body の各項目 | fee を Number() で変換し，指定したデータの各項目を上書きする | res.redirect('/poker')
-GET /poker/delete/:number | req.params.number | splice で配列から1件を削除 | res.redirect('/poker')
+POST /poker | req.body の name・station・hours・fee | fee を Number() で変換し，id を配列の長さ＋1とし，push で配列に追加する． | res.render('poker') に配列全体を渡す．
+GET /poker/:number | req.params.number | 配列から1件を取り出す． | res.render('poker_detail') にデータと番号を渡す．
+GET /poker/edit/:number | req.params.number | 配列から1件を取り出す． | res.render('poker_edit') にデータと番号を渡す．
+POST /poker/update/:number | req.params.number，req.body の各項目 | fee を Number() で変換し，指定したデータの各項目を上書きする． | res.redirect('/poker')
+GET /poker/delete/:number | req.params.number | splice で配列から1件を削除する． | res.redirect('/poker')
 
 ### 動作確認
 

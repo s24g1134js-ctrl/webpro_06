@@ -9,7 +9,7 @@
 
 ### 概要
 
-本システムは，筆者が好きなものについて，データの一覧表示・詳細表示・新規登録・編集・削除（CRUD）を行えるWebアプリケーションである．以下の3つのシステムで構成される．
+本システムは，シーシャ・ポーカー・タバコを題材として，データの一覧表示・詳細表示・新規登録・編集・削除（CRUD）を行うWebアプリケーションである．以下の3つのシステムで構成される．
 
 システム | 扱うデータ | リソース名
 -|-|-
@@ -27,7 +27,7 @@
 
 ファイル | 役割
 -|-
-report.js | プログラム本体（3システム分の処理をすべて記述）．先頭に "use strict"; を記述する
+report.js | プログラム本体（3システム分の処理をすべて記述）．先頭に "use strict"; を記述する．
 public/index.html | トップページ（3システムへのリンク）
 public/shisha_new.html | 新規登録画面（入力フォーム）
 views/shisha.ejs | 一覧表示のテンプレート
@@ -86,19 +86,19 @@ stateDiagram-v2
 
 ### :number と id の扱い（3システム共通）
 
-- URLの :number は，配列の何番目のデータかを表す番号（0から始まる）である
-- 各データが持つ id は，画面に表示するための通し番号（1から始まる）である
-- 新しく登録するデータの id は，授業の例と同じく「配列の長さ＋1」とする
-- 編集・更新・削除の対象は，id ではなく :number で指定する．削除を行うと id と配列の位置がずれることがあり，id から位置を計算すると別のデータを書き換えるおそれがあるためである
-- 削除で使う splice( 番号, 1 ) は，配列の指定した位置から1件を取り除く命令である．後ろのデータは1つずつ前に詰まる
+- URLの :number は，配列の何番目のデータかを表す番号（0から始まる）である．
+- 各データが持つ id は，画面に表示するための通し番号（1から始まる）である．
+- 新しく登録するデータの id は，授業の例と同じく「配列の長さ＋1」とする．
+- 編集・更新・削除の対象は，id ではなく :number で指定する．削除を行うと id と配列の位置がずれることがあり，id から位置を計算すると別のデータを書き換えるおそれがあるためである．
+- 削除で使う splice( 番号, 1 ) は，配列の指定した位置から1件を取り除く命令である．後ろのデータは1つずつ前に詰まる．
 
 ### 授業で扱っていない技術
 
 ラジオボタンの checked 属性を使用している．
 
-- 概要：ラジオボタンに checked を付けると，ページを開いたときに，その項目が選択された状態で表示される
-- 使用箇所：views/shisha_edit.ejs（編集画面の「煙の量」）．EJSの中で if を使い，現在の値と一致する項目にだけ checked を付ける
-- 採用理由：テキストの入力欄は value で現在の値を表示できるが，ラジオボタンは value では選択状態にならない．checked を付けないと，ほかの項目だけを直したい場合にも毎回選び直す必要があるため
+- 概要：ラジオボタンに checked を付けると，ページを開いたときに，その項目が選択された状態で表示される．
+- 使用箇所：views/shisha_edit.ejs（編集画面の「煙の量」）．EJSの中で if を使い，現在の値と一致する項目にだけ checked を付ける．
+- 採用理由：テキストの入力欄は value で現在の値を表示できるが，ラジオボタンは value では選択状態にならない．checked を付けないと，ほかの項目だけを直したい場合にも毎回選び直す必要があるためである．
 
 ### 数値の扱い
 
@@ -146,13 +146,13 @@ id | brand | country | flavor | smoke
 
 リソース | 受け取る値 | 処理 | 返し方
 -|-|-|-
-GET /shisha | なし | なし | res.render('shisha') に配列全体を渡す
+GET /shisha | なし | なし | res.render('shisha') に配列全体を渡す．
 GET /shisha/create | なし | なし | res.redirect('/public/shisha_new.html')
-POST /shisha | req.body の brand・country・flavor・smoke | id を配列の長さ＋1とし，push で配列に追加 | res.render('shisha') に配列全体を渡す
-GET /shisha/:number | req.params.number | 配列から1件を取り出す | res.render('shisha_detail') にデータと番号を渡す
-GET /shisha/edit/:number | req.params.number | 配列から1件を取り出す | res.render('shisha_edit') にデータと番号を渡す
-POST /shisha/update/:number | req.params.number，req.body の各項目 | 指定したデータの各項目を上書きする | res.redirect('/shisha')
-GET /shisha/delete/:number | req.params.number | splice で配列から1件を削除 | res.redirect('/shisha')
+POST /shisha | req.body の brand・country・flavor・smoke | id を配列の長さ＋1とし，push で配列に追加する． | res.render('shisha') に配列全体を渡す．
+GET /shisha/:number | req.params.number | 配列から1件を取り出す． | res.render('shisha_detail') にデータと番号を渡す．
+GET /shisha/edit/:number | req.params.number | 配列から1件を取り出す． | res.render('shisha_edit') にデータと番号を渡す．
+POST /shisha/update/:number | req.params.number，req.body の各項目 | 指定したデータの各項目を上書きする． | res.redirect('/shisha')
+GET /shisha/delete/:number | req.params.number | splice で配列から1件を削除する． | res.redirect('/shisha')
 
 ### 動作確認
 
