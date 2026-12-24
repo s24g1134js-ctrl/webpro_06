@@ -23,53 +23,65 @@
 
 ### ファイル構成
 
-以下では「テーマ名」の部分に shisha・poker・tobacco が入る．
+このシステムで使用するファイルを示す．ほかの2つのシステムでは，ファイル名の tobacco の部分がそれぞれのリソース名に変わる．
 
 ファイル | 役割
 -|-
 report.js | プログラム本体（3システム分の処理をすべて記述）．先頭に "use strict"; を記述する
 public/index.html | トップページ（3システムへのリンク）
-public/テーマ名_new.html | 新規登録画面（入力フォーム）
-views/テーマ名.ejs | 一覧表示のテンプレート
-views/テーマ名_detail.ejs | 詳細表示のテンプレート
-views/テーマ名_edit.ejs | 編集画面のテンプレート
+public/tobacco_new.html | 新規登録画面（入力フォーム）
+views/tobacco.ejs | 一覧表示のテンプレート
+views/tobacco_detail.ejs | 詳細表示のテンプレート
+views/tobacco_edit.ejs | 編集画面のテンプレート
 
 新規登録画面は，表示する内容が常に同じであるため，静的なHTMLファイルとした．
 編集画面は，現在のデータを入力欄にあらかじめ表示する必要があるため，EJSテンプレートとした．
 
-### リソース名とHTTPメソッド（3システム共通）
+### リソース名とHTTPメソッド
+
+ほかの2つのシステムでは，/tobacco の部分がそれぞれのリソース名に変わるだけで，形は同じである．
 
 機能 | メソッド | リソース名 | 表示・処理
 -|-|-|-
-一覧表示 | GET | /テーマ名 | 表示
-新規登録 | GET | /テーマ名/create | 表示（新規登録画面へ）
-新規登録 | POST | /テーマ名 | 処理
-詳細表示 | GET | /テーマ名/:number | 表示
-編集 | GET | /テーマ名/edit/:number | 表示
-更新 | POST | /テーマ名/update/:number | 処理
-削除 | GET | /テーマ名/delete/:number | 処理
+一覧表示 | GET | /tobacco | 表示
+新規登録 | GET | /tobacco/create | 表示（新規登録画面へ）
+新規登録 | POST | /tobacco | 処理
+詳細表示 | GET | /tobacco/:number | 表示
+編集 | GET | /tobacco/edit/:number | 表示
+更新 | POST | /tobacco/update/:number | 処理
+削除 | GET | /tobacco/delete/:number | 処理
 
-/テーマ名/create は /テーマ名/:number より前に記述する．逆にすると create が :number として扱われ，詳細表示の処理が実行されてしまうためである．
+/tobacco/create は /tobacco/:number より前に記述する．逆にすると create が :number として扱われ，詳細表示の処理が実行されてしまうためである．
+
+REST APIでは，更新に PUT，削除に DELETE を使うのが本来の形である．しかし，HTMLのフォームから送れるのは GET と POST だけであるため，授業（第10回）の例と同じく，更新は POST，削除は GET とし，リソース名に update・delete を付けて区別した．
 
 ### ページ遷移（3システム共通）
 
-四角は画面または処理，矢印は利用者の操作による移動を表す．
+四角は画面または処理とそのリソース名，矢印は利用者の操作などによる移動を表す．
 削除は，詳細表示の画面に置いた削除リンクから実行する．
+なお，「一覧に戻る」「トップへ戻る」のリンクによる移動は，図が見づらくなるため省略している．
 
 ```mermaid
 stateDiagram-v2
-    [*] --> トップページ
-    トップページ --> 一覧表示: システム名をクリック
-    一覧表示 --> 詳細表示: 名前をクリック
-    一覧表示 --> 新規登録画面: 追加リンク
-    新規登録画面 --> 新規登録処理: 登録ボタン
-    新規登録処理 --> 一覧表示
-    詳細表示 --> 編集画面: 編集リンク
-    編集画面 --> 更新処理: 登録ボタン
-    更新処理 --> 一覧表示: リダイレクト
-    詳細表示 --> 削除処理: 削除リンク
-    削除処理 --> 一覧表示: リダイレクト
-    詳細表示 --> 一覧表示: 一覧に戻るリンク
+    top : トップページ<br>/public/index.html
+    list : 一覧表示<br>/tobacco
+    detail : 詳細表示<br>/tobacco/番号
+    new : 新規登録画面<br>/tobacco/create
+    create : 新規登録処理<br>post /tobacco
+    edit : 編集画面<br>/tobacco/edit/番号
+    update : 更新処理<br>post /tobacco/update/番号
+    delete : 削除処理<br>/tobacco/delete/番号
+    [*] --> top
+    top --> list: システム名をクリック
+    list --> detail: 名前をクリック
+    list --> new: 追加リンク
+    new --> create: 登録ボタン
+    create --> list: 一覧を表示
+    detail --> edit: 編集リンク
+    edit --> update: 登録ボタン
+    update --> list: リダイレクト
+    detail --> delete: 削除リンク
+    delete --> list: リダイレクト
 ```
 
 ### :number と id の扱い（3システム共通）
@@ -77,10 +89,16 @@ stateDiagram-v2
 - URLの :number は，配列の何番目のデータかを表す番号（0から始まる）である
 - 各データが持つ id は，画面に表示するための通し番号（1から始まる）である
 - 新しく登録するデータの id は，授業の例と同じく「配列の長さ＋1」とする
+- 編集・更新・削除の対象は，id ではなく :number で指定する．削除を行うと id と配列の位置がずれることがあり，id から位置を計算すると別のデータを書き換えるおそれがあるためである
+- 削除で使う splice( 番号, 1 ) は，配列の指定した位置から1件を取り除く命令である．後ろのデータは1つずつ前に詰まる
 
 ### 授業で扱っていない技術
 
-授業で扱っていない技術は使用していない．
+ラジオボタンの checked 属性を使用している．
+
+- 概要：ラジオボタンに checked を付けると，ページを開いたときに，その項目が選択された状態で表示される
+- 使用箇所：views/tobacco_edit.ejs（編集画面の「種類」）．EJSの中で if を使い，現在の値と一致する項目にだけ checked を付ける
+- 採用理由：テキストの入力欄は value で現在の値を表示できるが，ラジオボタンは value では選択状態にならない．checked を付けないと，ほかの項目だけを直したい場合にも毎回選び直す必要があるため
 
 ### 数値の扱い
 
@@ -126,3 +144,35 @@ GET /tobacco/:number | req.params.number | 配列から1件を取り出す | res
 GET /tobacco/edit/:number | req.params.number | 配列から1件を取り出す | res.render('tobacco_edit') にデータと番号を渡す
 POST /tobacco/update/:number | req.params.number，req.body の各項目 | tar と price を Number() で変換し，指定したデータの各項目を上書きする | res.redirect('/tobacco')
 GET /tobacco/delete/:number | req.params.number | splice で配列から1件を削除 | res.redirect('/tobacco')
+
+### 動作確認
+
+「サンプル銘柄」という例のデータを使って，新規登録・編集・削除を実際に操作し，正しく動作することを確認した．
+
+#### 一覧
+
+![一覧](images/tobacco_list.png)
+
+#### 新規登録画面に入力したところ
+
+![新規登録画面に入力したところ](images/tobacco_new.png)
+
+#### 登録後の一覧
+
+![登録後の一覧](images/tobacco_new_done.png)
+
+#### 登録したデータの詳細
+
+![登録したデータの詳細](images/tobacco_detail.png)
+
+#### 編集画面で価格を書き換えたところ
+
+![編集画面で価格を書き換えたところ](images/tobacco_edit.png)
+
+#### 編集後の詳細
+
+![編集後の詳細](images/tobacco_edit_done.png)
+
+#### 削除後の一覧
+
+![削除後の一覧](images/tobacco_delete_done.png)

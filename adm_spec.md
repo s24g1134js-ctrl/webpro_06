@@ -98,7 +98,7 @@ http://localhost:8080/public/index.html
 `node: command not found` と表示される | Node.jsがインストールされていない | Node.jsをインストールする
 `Error: Cannot find module 'express'` と表示される | `npm install` を行っていない | webpro_06 フォルダで `npm install` を実行する
 `Error: Cannot find module '…/report.js'` と表示される | webpro_06 フォルダ以外で実行している | `cd webpro_06` で移動してから実行する
-`Error: listen EADDRINUSE: address already in use :::8080` と表示される | 8080番ポートを別のプログラムがすでに使っている（以前起動したサーバが残っている，`control + Z` で一時停止したままになっている など） | 起動中のサーバを `control + C` で終了する．見つからない場合は `lsof -i :8080` でPIDを調べ，`kill PID` で終了させる
+`Error: listen EADDRINUSE: address already in use :::8080` と表示される | 8080番ポートを別のプログラムがすでに使っている（以前起動したサーバが残っている，`control + Z` で一時停止したままになっている など） | 起動中のサーバを `control + C` で終了する．見つからない場合は `lsof -i :8080` でPIDを調べ，`kill PID` で終了させる（PIDは，動作中のプログラムごとに付く番号）．もう一度 `lsof -i :8080` を実行し，まだ残っている場合は `kill -9 PID` で強制終了する．`control + Z` で一時停止したサーバは `kill` だけでは終了しないことがある
 ブラウザに `このサイトにアクセスできません` と表示される | サーバが起動していない | `node report.js` で起動する
 ブラウザに `Cannot GET /…` と表示される | URLが間違っている | URLを確認する（上の表のURLをコピーして使うとよい）
 ブラウザに `Failed to lookup view` と表示される | webpro_06 フォルダ以外の場所から report.js を起動した（例：`node webpro_06/report.js`） | `cd webpro_06` で移動してから `node report.js` で起動する
